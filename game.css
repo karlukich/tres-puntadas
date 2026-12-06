@@ -1,0 +1,22 @@
+/* Tres Puntadas: fichas de costurero, tapadas más oscuras, y el costurero abajo */
+.board svg { width: 100%; height: 100%; display: block; touch-action: manipulation; overflow: visible }
+.tile { cursor: pointer }
+.tile .side, .tt .side { fill: color-mix(in srgb, var(--t1) 45%, #6b4a3a) }
+.tile .face, .tt .face { fill: #FFF8EC; stroke: color-mix(in srgb, var(--ink) 25%, transparent); stroke-width: .05 }
+.tile.cov { cursor: default }
+.tile .shade { fill: rgba(30, 12, 40, .45); pointer-events: none }
+.sym * { fill: var(--c); stroke: #3B1F3F; stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round }
+.sym .k { fill: none; stroke: rgba(255, 255, 255, .85) } .sym .k.b { stroke: #3B1F3F; stroke-width: 2.4 }
+.sym .h { fill: #3B1F3F; stroke: none } .sym .h * { fill: #3B1F3F; stroke: none }
+.sym .w { fill: #fff } .sym .n { stroke: none } .sym .wd { fill: #C8925A } .sym .y { fill: #FFD43B }
+.sym .dash { fill: none; stroke: #fff; stroke-dasharray: 1.6 1.4 }
+.tile .back { fill: color-mix(in srgb, var(--t2) 35%, var(--cell)); stroke: var(--t2); stroke-width: .06 }
+.tile .backx { stroke: var(--t2); stroke-width: .06; stroke-linecap: round }
+.tile .stitch { fill: none; stroke: var(--accent); stroke-width: .07; stroke-dasharray: .16 .12; pointer-events: none }
+.tile .lock rect { fill: #E8A317; stroke: #6b4a00; stroke-width: .04 } .tile .lock path { fill: none; stroke: #6b4a00; stroke-width: .08 }
+.tile.locked .face { fill: color-mix(in srgb, #E8A317 18%, #FFF8EC) }
+.tray { fill: color-mix(in srgb, var(--t1) 30%, var(--cell)); stroke: color-mix(in srgb, var(--t1) 50%, #6b4a3a); stroke-width: .08; stroke-dasharray: .3 .2 }
+.slot { fill: color-mix(in srgb, var(--ink) 8%, transparent) }
+.tt.vanish { animation: vanish .26s ease-in forwards } /* solo opacidad: transform pisaría el translate del SVG */
+@keyframes vanish { to { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .tt.vanish { animation: none; opacity: .3 } }
