@@ -1,10 +1,11 @@
-// Motor de Tres Puntadas: reglas, generador y curva de dificultad, sin DOM (se prueba con node test.js).
+// Motor de La Colcha del Pueblo: reglas, generador y curva de dificultad, sin DOM (se prueba con node test.js).
 // Ficha: { x, y, z (capa), t (tipo), down (boca abajo), lock (candado), stitch (hilvanada), pile (montón o -1), gone }
 // Coordenadas en medias fichas: cada ficha mide 2×2. A tapa a B si está en una capa más alta y sus rectángulos se solapan.
 function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a;
   t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
 
 const KEY = 99; // tipo especial: la llave que abre los candados
+const SYMBOLS = 12; // dibujos que hay en game.js (SYM): cada nivel usa unos cuantos, distintos de un nivel a otro
 const coverLists = tiles => tiles.map(b => tiles.reduce((a, t, j) => (t.z > b.z && Math.abs(t.x - b.x) < 2 && Math.abs(t.y - b.y) < 2 && a.push(j), a), []));
 const covered = (st, i) => st.cov[i].some(j => !st.tiles[j].gone);
 const lockedNow = (st, i) => st.tiles[i].lock && !st.unlocked;
@@ -87,6 +88,8 @@ function generate(p, seed) {
     const tiles = layout(n - p.piles * pileSize, p.layers, p.piles, pileSize, r);
     const st = { tiles, cov: coverLists(tiles), tray: [], cap: p.cap, unlocked: true, taps: 0, maxFill: 0 };
     const { sol, closed, peak } = assign(st, p, r);
+    // qué dibujos salen: con su propio azar, para no mover el tablero ni la solución
+    const rs = rng(seed * 13 + tries), pick = [...Array(SYMBOLS).keys()].sort(() => rs() - .5); st.tiles.forEach(t => t.t = pick[t.t]);
     if (p.locks) { // la llave es un trío que la solución cierra pronto; los candados, fichas que coge después
       const key = closed[0]; key.ids.forEach(i => st.tiles[i].t = KEY);
       // primero fichas libres desde el principio, para que el candado se vea y estorbe antes de tener las llaves
@@ -111,7 +114,7 @@ function levelSpec(l, mode = 'facil') {
   const on = m => has(m) && (w === MECH_AT[m] || w >= MECH_AT.all || boss || (l * 7 + MECH_AT[m]) % 3 === 0);
   const groups = Math.min(boss ? 30 : 26, 6 + Math.floor(d / 16) + (boss ? 3 : 0)), cap = on('small') && (w === MECH_AT.small || boss || l % 3 === 0) ? 6 : 7; // el costurero pequeño, uno de cada tres niveles después de su mundo
   return { groups, cap, layers: Math.min(5, (has('layers') ? 3 + Math.floor(d / 150) : 2) + (boss && has('layers') ? 1 : 0)),
-    types: Math.min(11, groups, (has('types') ? 7 : 5) + Math.floor(d / 100)), peak: Math.min(cap - 1, M.peak), mix: M.mix,
+    types: Math.min(11, groups, (has('types') ? 7 : 5) + Math.floor(d / 100)), peak: Math.min(cap - 1, M.peak) - (cap < 7 && M.off ? 1 : 0), mix: M.mix,
     down: on('down') ? .3 + .3 * Math.min(1, d / 300) : 0, piles: on('piles') ? 2 : 0, pileSize: 3 + Math.min(3, Math.floor(d / 90)),
     locks: on('locks') ? 3 + Math.min(4, Math.floor(d / 90)) : 0, stitch: on('stitch') ? .15 + .1 * Math.min(1, d / 300) : 0,
     timer: on('timer'), undos: Math.max(0, M.undos - Math.floor(w / 4)), sec: M.sec, world: w, boss };
@@ -121,4 +124,4 @@ function makeLevel(l, mode, seed) {
   st.spec = p; st.seconds = p.timer ? Math.ceil(taps * p.sec) + 15 : 0;
   return st;
 }
-if (typeof module !== 'undefined') module.exports = { rng, KEY, covered, canTap, faceUp, tap, won, clone, replay, layout, generate, levelSpec, makeLevel, WORLD_LEN, MECH_AT, MODE_TUNE };
+if (typeof module !== 'undefined') module.exports = { rng, KEY, SYMBOLS, covered, canTap, faceUp, tap, won, clone, replay, layout, generate, levelSpec, makeLevel, WORLD_LEN, MECH_AT, MODE_TUNE };

@@ -50,6 +50,10 @@ chk(lv(W(6)).cap === 6 && lv(W(5)).cap === 7, 'mundo 7: costurero de 6');
 chk(lv(W(8)).seconds > 0 && !lv(W(7)).seconds, 'mundo 9: reloj');
 { const s = lv(W(9) + 2); chk(s.cap === 6 && s.seconds && s.spec.piles && s.tiles.some(t => t.down) && s.tiles.some(t => t.lock) && s.tiles.some(t => t.stitch), 'mundo 10: todo junto') }
 { const s = lv(2000); chk(s.tiles.length <= 96, 'sin fin acotado') }
+// los dibujos cambian de un nivel a otro: en el mundo 1 salen todos y dos niveles seguidos no traen el mismo juego
+{ const set = l => [...new Set(lv(l).tiles.map(t => t.t))].sort().join(), sets = Array.from({ length: 30 }, (_, k) => set(k + 1));
+  chk(new Set(Array.from({ length: 30 }, (_, k) => lv(k + 1).tiles.map(t => t.t)).flat()).size === E.SYMBOLS, 'todos los dibujos salen en el mundo 1');
+  chk(sets.every((x, k) => !k || x !== sets[k - 1]), 'dibujos distintos en niveles seguidos') }
 
 // bot ingenuo, como una jugadora que no conoce la solución: solo ve las fichas boca arriba y prefiere completar tríos.
 // No tiene que ganar siempre (para eso está deshacer): mide cuánto cuesta cada mundo.

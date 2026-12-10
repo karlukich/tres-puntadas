@@ -1,4 +1,4 @@
-// Historia de Tres Puntadas: 10 mundos y un final sin fin. Una sola lista para que nada se desalinee.
+// Historia de La Colcha del Pueblo: 10 mundos y un final sin fin. Una sola lista para que nada se desalinee.
 // news = la regla nueva del mundo (debe existir en engine.js: MECH_AT), tip = cómo se juega esa regla.
 const range = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 const BUTTON = c => `<circle r="11" fill="${c}" stroke="#5a3a2a" stroke-width="1.5"/><circle r="7.5" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>${[[-3, -3], [3, -3], [-3, 3], [3, 3]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#5a3a2a"/>`).join('')}`;
@@ -11,8 +11,9 @@ const bunting = y => `<path d="M0 ${y} Q200 ${y + 24} 400 ${y}" stroke="#8B5A2B"
 
 const WORLD_DATA = [
   { name: 'La Mercería de Retalia', c: '#FF8A65', theme: ['#FFAB91', '#7E57C2', '#FFF3E0'], news: 'lo básico',
-    intro: 'En Retalia, el pueblo de los retales, cada invierno se cose una colcha gigante para la Feria de la Nieve. Pero esta mañana un vendaval ha abierto el costurero de la mercería y lo ha desparramado todo. Dedalín, un ratoncito que lleva un dedal por sombrero, te pide ayuda. Toca las fichas que no tengan nada encima: bajan al costurero y, cuando juntas tres iguales, se cosen y desaparecen. ¡Que no se llene!',
+    intro: 'En Retalia, el pueblo de los retales, cada invierno se cose una colcha gigante para la Feria de la Nieve. Pero esta mañana un vendaval ha abierto el costurero de la mercería y lo ha desparramado todo. Dedalín, un ratoncito que lleva un dedal por sombrero, te pide ayuda. Toca las fichas que no tengan nada encima: bajan al costurero y, cuando juntas tres iguales, se cosen a la colcha del pueblo y desaparecen. Si el costurero se llena con siete, se pierde.',
     mid: 'La mercera aplaude desde el mostrador: «¡Mis botones vuelven a sus cajitas!». Dedalín cuenta en voz baja, uno, dos, tres… y se le escapa la risa.',
+    tip: 'Busca tríos: si el costurero llega a siete fichas, se pierde.',
     outro: 'La mercería ya está en orden, pero el viento se ha llevado muchas cosas más. Por la ventana se ve un rastro de lazos que sube por la cuesta hasta una casa muy vieja.',
     scene: () => hills('var(--t1)', 'color-mix(in srgb, var(--t1) 65%, #6b3b2a)') + range(4, i => `<g transform="translate(${60 + i * 95} ${92 - (i % 2) * 6})"><rect x="-24" y="-20" width="48" height="40" fill="#FFF3E0"/><path d="M-28 -20 h56 l-6 12 h-44z" fill="${['#FF6B6B', '#7E57C2', '#4C8DFF', '#51CF66'][i]}"/><rect x="-14" y="-2" width="28" height="16" fill="#BDE0FE"/></g>`),
     decos: [BUTTON('#FF6B6B'), SPOOL('#7E57C2'), YARN('#FFA94D'), BUTTON('#4C8DFF')],
@@ -26,10 +27,10 @@ const WORLD_DATA = [
     decos: [`<rect x="-14" y="-9" width="28" height="18" rx="3" fill="var(--t2)" stroke="#4e342e" stroke-width="2"/><path d="M-14 -2 h28" stroke="#4e342e" stroke-width="2"/>`, SPOOL('#FF8A65'), `<circle r="9" fill="none" stroke="#ADB5BD" stroke-width="2"/><circle cx="-4" r="3" fill="#ADB5BD"/><circle cx="4" r="3" fill="#ADB5BD"/>`, PATCH('#FFE082', '#8D6E63')],
     landmark: ['El baúl', `<rect x="-20" y="-6" width="40" height="22" rx="3" fill="var(--t2)" stroke="#4e342e" stroke-width="2"/><path d="M-20 -6 q20 -14 40 0" fill="var(--t2)" stroke="#4e342e" stroke-width="2"/><rect x="-3" y="-4" width="6" height="7" fill="#FFD43B"/>`] },
   { name: 'El Mercadillo de las Telas', c: '#26A69A', theme: ['#80CBC4', '#EF5350', '#FFFDE7'], news: 'más tipos de fichas',
-    intro: 'En el mercadillo hay de todo. Aparecen dibujos nuevos, como lazos, alfileres y corazones de fieltro, así que cuesta más juntar tres iguales.',
+    intro: 'En el mercadillo hay de todo: desde ahora cada nivel mezcla más dibujos distintos a la vez, así que cuesta más juntar tres iguales.',
     mid: 'Un vendedor de lanas os cuenta que vio pasar una urraca enorme cargada de cosas brillantes. «Se llevó hasta mis agujas de oro», suspira.',
     outro: 'Siguiendo las plumas negras de la urraca llegáis a la linde de un bosque mullido y silencioso.',
-    tip: 'Hay más dibujos distintos: fíjate bien antes de tocar.',
+    tip: 'Hay más dibujos distintos a la vez: fíjate bien antes de tocar.',
     scene: () => hills('var(--t1)', 'color-mix(in srgb, var(--t1) 60%, #00695c)') + range(4, i => `<g transform="translate(${55 + i * 98} 96)"><path d="M-34 -22 h68 l-6 14 h-56z" fill="${i % 2 ? 'var(--t2)' : '#fff'}"/>${range(4, k => `<rect x="${-34 + k * 17}" y="-22" width="8.5" height="14" fill="${i % 2 ? '#fff' : 'var(--t2)'}" opacity=".9"/>`)}<rect x="-28" y="-8" width="56" height="20" fill="#C8925A"/></g>`),
     decos: [YARN('#EF5350'), BUTTON('#FFD43B'), SPOOL('#26A69A'), NEEDLE],
     landmark: ['El toldo de rayas', `<path d="M-24 -10 h48 l-5 10 h-38z" fill="var(--t2)"/>${range(4, k => `<rect x="${-24 + k * 12}" y="-10" width="6" height="10" fill="#fff"/>`)}<rect x="-20" y="0" width="40" height="16" fill="#C8925A"/><path d="M-22 -10 v28 M22 -10 v28" stroke="#6b4430" stroke-width="2"/>`] },
@@ -58,7 +59,7 @@ const WORLD_DATA = [
     decos: [`<circle cx="-6" r="6" fill="none" stroke="var(--t2)" stroke-width="3"/><path d="M0 0 h14 M10 0 v5 M14 0 v5" stroke="var(--t2)" stroke-width="3"/>`, `<rect x="-8" y="-2" width="16" height="13" rx="3" fill="var(--t2)"/><path d="M-5 -2 v-4 a5 5 0 0 1 10 0 v4" fill="none" stroke="#546E7A" stroke-width="3"/>`, `<path d="M0 -14 v28" stroke="#8B5A2B" stroke-width="2"/><path d="M0 -14 h14 l-4 5 l4 5 h-14z" fill="#EF5350"/>`, BUTTON('var(--t2)')],
     landmark: ['La puerta grande', `<rect x="-22" y="-14" width="44" height="32" fill="var(--t1)" stroke="#546E7A" stroke-width="2"/><path d="M-10 18 v-16 a10 10 0 0 1 20 0 v16z" fill="#6b4430"/><rect x="-5" y="4" width="10" height="8" rx="2" fill="var(--t2)"/>`] },
   { name: 'La Casita del Árbol', c: '#8BC34A', theme: ['#C5E1A5', '#FF7043', '#FFF8E1'], news: 'costurero pequeño',
-    intro: 'La casita del árbol es tan pequeña que el costurero solo tiene seis huecos en vez de siete. Piénsalo dos veces antes de tocar.',
+    intro: 'La casita del árbol es tan pequeña que el costurero solo tiene seis huecos en vez de siete. Piénsalo dos veces antes de tocar. Más adelante, algunos niveles volverán a tener el costurero pequeño.',
     mid: 'Desde la ventana del árbol veis por fin el nido de la urraca: está en lo alto del taller de los sastres, y brilla como un tesoro.',
     outro: 'Bajáis por una escalera de cuerda hasta la puerta del taller de los sastres.',
     tip: 'Ahora el costurero solo tiene seis huecos.',
@@ -66,7 +67,7 @@ const WORLD_DATA = [
     decos: [`<path d="M-6 -16 v32 M6 -16 v32 M-6 -8 h12 M-6 0 h12 M-6 8 h12" stroke="#8B5A2B" stroke-width="2.2"/>`, `<path d="M0 -10 a10 10 0 0 1 10 10 a10 10 0 0 1 -20 0 a10 10 0 0 1 10 -10z" fill="#E53935"/><path d="M0 -10 q2 -6 6 -6" stroke="#33691E" stroke-width="2" fill="none"/>`, YARN('var(--t2)'), PATCH('var(--t1)', '#33691E')],
     landmark: ['La casita', `<rect x="-14" y="-6" width="28" height="20" fill="#FFF8E1" stroke="#6b4430" stroke-width="2"/><path d="M-18 -6 l18 -14 l18 14z" fill="var(--t2)"/><rect x="-4" y="2" width="8" height="12" fill="#6b4430"/><path d="M-2 14 v8 M2 14 v8" stroke="#6b4430" stroke-width="2"/>`] },
   { name: 'El Taller de los Sastres', c: '#AB47BC', theme: ['#CE93D8', '#FFD54F', '#F3E5F5'], news: 'fichas hilvanadas',
-    intro: 'Los sastres lo dejan todo hilvanado. Las fichas con puntadas alrededor necesitan dos toques: el primero quita el hilván y el segundo la recoge.',
+    intro: 'Los sastres lo dejan todo hilvanado. Las fichas con un hilván (puntadas alrededor) necesitan dos toques: el primero quita el hilván y el segundo la recoge.',
     mid: 'El sastre mayor os enseña un trozo de la colcha: «Falta el centro, el más bonito. Lo tiene la urraca en su nido».',
     outro: 'Por fin encontráis a la urraca. No huye: tirita de frío en un nido hecho de botones. Empieza a nevar…',
     tip: 'Las fichas hilvanadas necesitan dos toques.',
@@ -82,7 +83,8 @@ const WORLD_DATA = [
     decos: [`<path d="M0 -10 V10 M-9 -5 L9 5 M-9 5 L9 -5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`, `<circle r="10" fill="#fff" stroke="#333" stroke-width="2"/><path d="M0 -6 V0 L4 3" stroke="#333" stroke-width="2" fill="none"/>`, `<circle cy="4" r="8" fill="#fff"/><circle cy="-8" r="6" fill="#fff"/><path d="M-3 -8 h6" stroke="#FF7043" stroke-width="2"/>`, PATCH('var(--t2)', '#fff')],
     landmark: ['El tren', `<rect x="-24" y="-4" width="30" height="16" rx="3" fill="var(--t2)"/><rect x="6" y="-12" width="18" height="24" rx="3" fill="var(--t2)"/><rect x="10" y="-8" width="10" height="7" fill="#fff"/><rect x="-18" y="-12" width="6" height="9" fill="#333"/><circle cx="-14" cy="14" r="4" fill="#333"/><circle cx="14" cy="14" r="4" fill="#333"/>`] },
   { name: 'La Plaza de la Feria', c: '#EC407A', theme: ['#F48FB1', '#FFD54F', '#4FC3F7'], news: 'todo junto',
-    intro: 'En la plaza se juntan todas las reglas: capas, fichas boca abajo, montones, candados, hilvanes, costurero pequeño y reloj. ¡La gran colcha os espera!',
+    intro: 'En la plaza se juntan todas las reglas: capas, fichas boca abajo, montones, candados, hilvanes, costurero pequeño y reloj. ¡La colcha del pueblo os espera!',
+    tip: 'Todo junto: mira cuántos huecos tiene el costurero y vigila el reloj.',
     mid: 'Todo el pueblo echa una mano: la abuela Remiendo enhebra agujas, los sastres cortan retales y Pizca devuelve uno a uno los botones que guardaba.',
     outro: 'La gran colcha cubre la plaza mientras la nieve cae suave encima. Pizca estrena su mantita de retales y Dedalín se queda dormido en tu bolsillo. ¡Fin de la historia!',
     scene: () => bunting(24) + `<path d="M0 125 H400 V160 H0z" fill="color-mix(in srgb, var(--t1) 40%, #8d6e63)"/>` + range(6, i => range(3, k => `<rect x="${110 + i * 30}" y="${62 + k * 22}" width="30" height="22" fill="${['var(--t1)', 'var(--t2)', 'var(--t3)', '#fff'][(i + k) % 4]}" stroke="#fff" stroke-dasharray="3 2"/>`)),

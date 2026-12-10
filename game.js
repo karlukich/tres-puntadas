@@ -1,4 +1,4 @@
-// Tres Puntadas: tablero de fichas, costurero y animaciones. Las reglas están en engine.js; el armazón (shell.js) pone el resto.
+// La Colcha del Pueblo: tablero de fichas, costurero y animaciones. Las reglas están en engine.js; el armazón (shell.js) pone el resto.
 const GAME = (() => {
 const NS = 'http://www.w3.org/2000/svg';
 // dibujos de las fichas (caja 24×24): forma distinta además del color, para no depender solo del color
@@ -69,15 +69,15 @@ function finish(res, type) {
   draw(); hud();
   if (res.unlock) { S.sfx('crack'); S.tip('¡Clic! Las tres llaves han abierto todos los candados.') }
   if (res.win) { const c = st.cap, ok = Math.max(c - 3, st.peak), stars = (st.maxFill <= ok ? 3 : st.maxFill <= ok + 1 ? 2 : 1) - (usedUndo ? 1 : 0);
-    return S.end(true, { stars, sub: `Como mucho tuviste ${st.maxFill} de ${c} fichas en el costurero.` }) }
-  if (res.full) S.end(false, { why: 'full', title: '¡Costurero lleno!', sub: `No caben más de ${st.cap} fichas. Busca tríos antes de llenarlo.` });
+    return S.end(true, { stars, sub: `Llegaste a tener ${st.maxFill} de ${c} fichas en el costurero` + (usedUndo ? '. Usar deshacer quita una estrella.' : stars < 3 ? `; con ${ok} o menos, tres estrellas.` : '. ¡Muy ordenada!') }) }
+  if (res.full) S.end(false, { why: 'full', title: '¡Costurero lleno!', sub: `Solo caben ${st.cap}. Antes de coger una ficha nueva, busca la que completa una pareja que ya está en el costurero.` });
 }
 function tapTile(i) {
   if (S.done || busy || !st.tiles[i] || st.tiles[i].gone) return;
   if (lockedNow(st, i) && !covered(st, i)) { S.sfx('bump'); S.buzz(30); S.shake(); return S.tip('Este candado se abre al juntar tres llaves doradas.') }
   if (!canTap(st, i)) return S.sfx('soft');
   const before = clone(st), from = posOf(i), res = tap(st, i);
-  if (res.unstitch) { S.sfx('crack'); S.buzz(6); S.stat('stitches'); return draw() }
+  if (res.unstitch) { S.sfx('crack'); S.buzz(6); S.stat('stitches'); S.tip('Hilván quitado: tócala otra vez para cogerla.'); return draw() }
   hist.push(before); S.stat('tiles'); S.sfx('pick'); S.buzz(8);
   const type = st.tiles[i].t, me = run; busy = true;
   draw(res.slots, i); hud();
@@ -96,7 +96,7 @@ function undo() {
 
 return {
   key: 'trio', title: 'La Colcha del Pueblo', logo: 'La Colcha<br>del Pueblo', tagline: 'Junta tres iguales y cose la colcha del pueblo',
-  worldLen: WORLD_LEN, dailyLevel: 140, firstTip: 'Toca una ficha libre: baja al costurero. Tres iguales se cosen y desaparecen.',
+  worldLen: WORLD_LEN, dailyLevel: 140, firstTip: 'Toca una ficha que no tenga nada encima: baja al costurero. Tres iguales se cosen y desaparecen.',
   modeInfo: { facil: '5 deshacer', medio: '3 deshacer', dificil: '1 deshacer' },
   actionLabel: 'Deshacer', actionIcon: '<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
   stats: [{ key: 'tiles', label: 'fichas recogidas' }, { key: 'trios', label: 'tríos cosidos' }, { key: 'stitches', label: 'hilvanes quitados' }],
@@ -121,7 +121,8 @@ return {
     ctx.el.innerHTML = '<svg id="pile" role="img" aria-label="Fichas del costurero"></svg>'; svgEl = ctx.el.firstChild;
     svgEl.addEventListener('pointerup', e => { const g = e.target.closest('.tile'); if (g) tapTile(+g.dataset.i) });
     colors = S.skin().colors; place(); draw(); hud();
-    return { seconds: st.seconds };
+    // el costurero pequeño vuelve de vez en cuando después de su mundo: avisar para que no pille por sorpresa
+    return { seconds: st.seconds, tip: st.cap < 7 && st.spec.world > MECH_AT.small && (ctx.level - 1) % WORLD_LEN >= 3 && !ctx.daily ? 'Ojo: en este nivel el costurero solo tiene seis huecos.' : '' };
   },
   action: undo, dbg: () => st,
   skin(k) { colors = k.colors; if (st && svgEl && !busy) draw() },

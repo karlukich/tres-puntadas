@@ -1,4 +1,4 @@
-/* Tres Puntadas: fichas de costurero, tapadas más oscuras, y el costurero abajo */
+/* La Colcha del Pueblo: fichas de costurero, tapadas más oscuras, y el costurero abajo */
 .board svg { width: 100%; height: 100%; display: block; touch-action: manipulation; overflow: visible }
 .tile { cursor: pointer }
 .tile .side, .tt .side { fill: color-mix(in srgb, var(--t1) 45%, #6b4a3a) }

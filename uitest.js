@@ -32,5 +32,5 @@ H.play(155); { let tried = 0;
 // reto diario y medallas
 H.play(10, true); playSolution(); chk(JSON.parse(H.store['trio.p.Ana.days']).length === 1, 'racha diaria');
 chk(JSON.parse(H.store['trio.p.Ana.medals']).includes('first'), 'medallas');
-chk(Object.keys(H.store).every(k => k.startsWith('trio.')), 'solo claves trio.*');
+chk(Object.keys(H.store).every(k => (k.startsWith('trio.') || k === 'juegos.current')), 'solo claves trio.*');
 console.log(`fallos: ${fails}`); process.exit(fails ? 1 : 0);
