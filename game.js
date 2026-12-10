@@ -95,7 +95,7 @@ function undo() {
 }
 
 return {
-  key: 'trio', title: 'Tres Puntadas', logo: 'Tres<br>Puntadas', tagline: 'Junta tres iguales y cose la colcha del pueblo',
+  key: 'trio', title: 'La Colcha del Pueblo', logo: 'La Colcha<br>del Pueblo', tagline: 'Junta tres iguales y cose la colcha del pueblo',
   worldLen: WORLD_LEN, dailyLevel: 140, firstTip: 'Toca una ficha libre: baja al costurero. Tres iguales se cosen y desaparecen.',
   modeInfo: { facil: '5 deshacer', medio: '3 deshacer', dificil: '1 deshacer' },
   actionLabel: 'Deshacer', actionIcon: '<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
